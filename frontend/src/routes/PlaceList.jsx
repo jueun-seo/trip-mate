@@ -1,21 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { api } from '../api.js'
+import PlacePhoto from './PlacePhoto.jsx'
+import { TYPE_NAMES } from './placeTypes.js'
 
 const SIZE = 20
 const MAX_PAGE = 1_000_000
 const Q_MAX_LENGTH = 50
-
-const TYPE_NAMES = {
-  12: '관광지',
-  14: '문화시설',
-  15: '축제',
-  25: '여행코스',
-  28: '레포츠',
-  32: '숙박',
-  38: '쇼핑',
-  39: '음식점',
-}
 
 // 주소창 쿼리를 만든다. 비어 있는 값(전체 · 검색어 없음 · 1페이지)은 넣지 않는다.
 function buildParams({ contenttypeid, q, page }) {
@@ -163,22 +154,17 @@ export default function PlaceList() {
         <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
           {data.items.map((place) => (
             <div className="col" key={place.contentid}>
-              <div className="card h-100">
-                {place.firstimage ? (
-                  <img
-                    src={place.firstimage}
-                    alt={place.title}
-                    className="card-img-top"
-                    style={{ height: 160, objectFit: 'cover' }}
-                  />
-                ) : (
-                  <div
-                    className="card-img-top d-flex align-items-center justify-content-center bg-light text-secondary"
-                    style={{ height: 160 }}
-                  >
-                    <i className="bi bi-image fs-1"></i>
-                  </div>
-                )}
+              <Link
+                to={`/places/${place.contentid}`}
+                className="card h-100 text-decoration-none text-reset"
+              >
+                <PlacePhoto
+                  src={place.firstimage}
+                  alt={place.title}
+                  height={160}
+                  className="card-img-top"
+                  captionClassName="px-3 pt-2"
+                />
                 <div className="card-body">
                   <span className="badge text-bg-secondary mb-2">
                     {TYPE_NAMES[place.contenttypeid] || '기타'}
@@ -186,10 +172,7 @@ export default function PlaceList() {
                   <h2 className="h6 card-title">{place.title}</h2>
                   <p className="card-text small text-muted mb-0">{place.addr1}</p>
                 </div>
-                {place.firstimage && (
-                  <div className="card-footer small text-muted">사진: 한국관광공사</div>
-                )}
-              </div>
+              </Link>
             </div>
           ))}
         </div>
