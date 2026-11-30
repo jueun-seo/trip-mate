@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { api } from '../api.js'
+import AddToTrip from './AddToTrip.jsx'
 import FavoriteButton from './FavoriteButton.jsx'
 import PlacePhoto from './PlacePhoto.jsx'
 import { TYPE_NAMES } from './placeTypes.js'
@@ -99,10 +100,14 @@ export default function PlaceDetail() {
               <span className="badge text-bg-secondary mb-2">
                 {TYPE_NAMES[place.contenttypeid] || '기타'}
               </span>
-              <div className="d-flex align-items-start justify-content-between gap-2">
-                <h1 className="h3">{place.title}</h1>
-                {/* 다른 장소로 넘어가면 이전 장소의 하트 상태가 남지 않도록 key를 준다 */}
+              {/* flex-wrap: 일정에 담기 칸은 w-100이라 제목 줄 아래 새 줄로 펼쳐진다 */}
+              <div className="d-flex flex-wrap align-items-start gap-2">
+                <h1 className="h3" style={{ flex: '1 1 10rem' }}>
+                  {place.title}
+                </h1>
+                {/* 다른 장소로 넘어가면 이전 장소의 하트 · 담기 칸 상태가 남지 않도록 key를 준다 */}
                 <FavoriteButton key={place.contentid} contentid={place.contentid} />
+                <AddToTrip key={`trip-${place.contentid}`} contentid={place.contentid} />
               </div>
               {place.addr1 && <p className="text-muted mb-1">{place.addr1}</p>}
               {date && <p className="small text-muted mb-0">최종 수정일: {date}</p>}
