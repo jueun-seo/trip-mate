@@ -55,3 +55,11 @@ class TripPlace(Base):
     day: Mapped[int] = mapped_column(Integer)
 
     place: Mapped[Place] = relationship()
+
+
+class Favorite(Base):
+    """찜한 장소. 행이 있으면 찜, 없으면 찜 아님. 로그인이 없어 모두가 같이 쓴다. spec/favorites.md"""
+
+    __tablename__ = "favorites"
+
+    contentid: Mapped[str] = mapped_column(ForeignKey("places.contentid"), primary_key=True)

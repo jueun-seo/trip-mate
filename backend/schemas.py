@@ -62,3 +62,10 @@ class TripSummary(BaseModel):
     start_date: date
     end_date: date
     place_count: int
+
+
+class FavoriteState(BaseModel):
+    """찜 상태. GET · PUT · DELETE가 모두 이 모양을 돌려준다."""
+
+    contentid: str
+    favorited: bool
