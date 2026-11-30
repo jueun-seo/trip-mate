@@ -3,7 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from routers import places
+from routers import places, trips
 
 app = FastAPI(title="trip-mate")
 
@@ -15,6 +15,7 @@ app.add_middleware(
 )
 
 app.include_router(places.router)
+app.include_router(trips.router)
 
 
 @app.exception_handler(RequestValidationError)

@@ -1,3 +1,5 @@
+from datetime import date
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -28,3 +30,35 @@ class PlaceListResponse(BaseModel):
     page: int
     size: int
     items: list[PlaceItem]
+
+
+class TripPlaceOut(BaseModel):
+    """일정에 담긴 장소 하나. place는 목록 item과 같은 필드."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    day: int
+    place: PlaceItem
+
+
+class TripOut(BaseModel):
+    """일정 하나(담긴 장소 포함)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    start_date: date
+    end_date: date
+    places: list[TripPlaceOut]
+
+
+class TripSummary(BaseModel):
+    """일정 목록의 한 줄."""
+
+    id: int
+    title: str
+    start_date: date
+    end_date: date
+    place_count: int
