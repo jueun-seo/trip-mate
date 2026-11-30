@@ -1,13 +1,13 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import AfterValidator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from deps import get_db
 from models import Place
-from schemas import PlaceListResponse
+from schemas import PlaceDetail, PlaceListResponse
 
 router = APIRouter(prefix="/api/places")
 
@@ -51,3 +51,12 @@ def list_places(
         query.order_by(Place.contentid).offset((page - 1) * size).limit(size)
     ).all()
     return {"total": total, "page": page, "size": size, "items": items}
+
+
+@router.get("/{contentid}", response_model=PlaceDetail)
+def get_place(contentid: str, db: Session = Depends(get_db)):
+    # contentid는 문자열이라 abc · 아주 큰 수도 형식 오류가 아니라 "없는 장소"(404)다.
+    place = db.get(Place, contentid)
+    if place is None:
+        raise HTTPException(status_code=404, detail="장소를 찾을 수 없습니다.")
+    return place

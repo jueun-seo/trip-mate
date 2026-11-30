@@ -17,6 +17,12 @@ class PlaceItem(BaseModel):
     modifiedtime: str
 
 
+class PlaceDetail(PlaceItem):
+    """상세. 목록 item 필드에 overview만 더한다."""
+
+    overview: str
+
+
 class PlaceListResponse(BaseModel):
     total: int
     page: int
