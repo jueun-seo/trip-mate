@@ -1,3 +1,4 @@
+#테스트코드입니다.
 # trip-mate 계약 테스트 — 뼈대
 
 from fastapi.testclient import TestClient

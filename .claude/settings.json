@@ -1,6 +1,22 @@
 {
     "model": "sonnet", 
+    "hooks": {
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/pytest_stop.py\"",
+                        "timeout": 300
+                    }
+                ]
+            }
+        ]
+    },
     "permissions": {
+        "ask": [
+            "Edit(/backend/tests/*)"
+        ],
         "deny": [
             "Read(/backend/.env)",
             "Edit(/backend/.env )",
