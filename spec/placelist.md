@@ -52,8 +52,8 @@
 
 | 상황 | 상태 | detail |
 |---|---|---|
-| 허용되지 않는 `contenttypeid` | 422 | "지원하지 않는 장소 유형입니다." |
-| `page` < 1 또는 `size` 범위 밖(숫자가 아닌 값 포함) | 422 | "page는 1 이상, size는 1~50이어야 합니다." |
+| 허용되지 않는 `contenttypeid` | 400 | "지원하지 않는 장소 유형입니다." |
+| `page` < 1 또는 `size` 범위 밖(숫자가 아닌 값 포함) | 400 | "page는 1 이상, size는 1~50이어야 합니다." |
 
 범위를 넘은 `page`는 오류가 아니라 `items: []`(`total`은 그대로)를 돌려준다.
 
@@ -81,7 +81,7 @@
 ### 검증과 오류
 
 - 쿼리 검증은 FastAPI에 맡긴다: `page: int = Query(1, ge=1)`, `size: int = Query(20, ge=1, le=50)`, `contenttypeid: Literal[...] | None`
-- FastAPI 기본 422의 `detail`은 영어 배열이라 `api()`가 읽을 수 없다. `main.py`에 `RequestValidationError` 핸들러를 두고, 오류 위치(`loc`)가 `contenttypeid`이면 유형 메시지를, 그 밖(`page` · `size`)이면 범위 메시지를 한국어 문자열 `detail`로 돌려준다
+- FastAPI 기본 422의 `detail`은 영어 배열이라 `api()`가 읽을 수 없다. `main.py`에 `RequestValidationError` 핸들러를 두고, **상태 400**으로 바꿔 돌려준다. 오류 위치(`loc`)가 `contenttypeid`이면 유형 메시지를, 그 밖(`page` · `size`)이면 범위 메시지를 한국어 문자열 `detail`로 쓴다
 
 ### 테스트 (`backend/`에서 `uv run pytest -q`, 시드한 638곳 기준)
 
@@ -90,7 +90,7 @@
 - `size=20`일 때 1페이지 `items`가 20개, 마지막 페이지는 나머지 개수
 - 페이지를 모두 이으면 중복 없이 638개
 - 범위를 넘은 `page`는 200과 `items: []`
-- 잘못된 `contenttypeid` · `page=0` · `size=51` · `page=abc`는 422와 한국어 `detail`
+- 잘못된 `contenttypeid` · `page=0` · `size=0` · `size=51` · `page=abc`는 400과 한국어 `detail`
 - 응답 item에 `overview`가 없다
 
 읽기만 하는 기능이라 테스트가 데이터를 새로 만들지 않는다.
