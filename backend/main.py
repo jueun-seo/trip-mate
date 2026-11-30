@@ -25,6 +25,8 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
         detail = "요청 값이 올바르지 않습니다."
     elif any("contenttypeid" in err["loc"] for err in exc.errors()):
         detail = "지원하지 않는 장소 유형입니다."
+    elif any("q" in err["loc"] for err in exc.errors()):
+        detail = "검색어는 50자 이하여야 합니다."
     else:
         detail = "page는 1~1000000, size는 1~50이어야 합니다."
     return JSONResponse(status_code=400, content={"detail": detail})
