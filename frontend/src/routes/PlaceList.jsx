@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import { api } from '../api.js'
 
 const SIZE = 20
+const MAX_PAGE = 1_000_000
 
 const TYPE_NAMES = {
   12: '관광지',
@@ -18,7 +19,9 @@ const TYPE_NAMES = {
 export default function PlaceList() {
   const [searchParams, setSearchParams] = useSearchParams()
   const contenttypeid = searchParams.get('contenttypeid') || ''
-  const page = Number(searchParams.get('page')) || 1
+  // 주소창 값은 믿지 않는다: 정수가 아니거나 1 미만이면 1, 상한(1,000,000)을 넘으면 상한
+  const rawPage = Math.floor(Number(searchParams.get('page')))
+  const page = rawPage >= 1 ? Math.min(rawPage, MAX_PAGE) : 1
 
   // 응답을 어떤 요청(key)의 것인지와 함께 담아 둔다.
   // 지금 요청의 응답이 아직 없으면 "불러오는 중"이다.
@@ -48,6 +51,7 @@ export default function PlaceList() {
   function changeType(id) {
     // 유형을 바꾸면 1페이지로 돌아간다
     setSearchParams(id ? { contenttypeid: id } : {})
+    window.scrollTo(0, 0)
   }
 
   function changePage(next) {
@@ -55,6 +59,7 @@ export default function PlaceList() {
     if (contenttypeid) params.contenttypeid = contenttypeid
     params.page = next
     setSearchParams(params)
+    window.scrollTo(0, 0)
   }
 
   const totalPages = data ? Math.max(1, Math.ceil(data.total / SIZE)) : 1
@@ -96,8 +101,7 @@ export default function PlaceList() {
       )}
 
       {!loading && !error && data && data.items.length > 0 && (
-        <>
-          <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
             {data.items.map((place) => (
               <div className="col" key={place.contentid}>
                 <div className="card h-100">
@@ -129,30 +133,32 @@ export default function PlaceList() {
                 </div>
               </div>
             ))}
-          </div>
+        </div>
+      )}
 
-          <div className="d-flex justify-content-center align-items-center gap-3 mt-4">
-            <button
-              type="button"
-              className="btn btn-outline-secondary btn-sm"
-              disabled={page <= 1}
-              onClick={() => changePage(page - 1)}
-            >
-              이전
-            </button>
-            <span>
-              {page} / {totalPages}
-            </span>
-            <button
-              type="button"
-              className="btn btn-outline-secondary btn-sm"
-              disabled={page >= totalPages}
-              onClick={() => changePage(page + 1)}
-            >
-              다음
-            </button>
-          </div>
-        </>
+      {/* 마지막 페이지를 넘은 page로 열어도(items 비어 있어도) 이동 버튼은 보인다 */}
+      {!loading && !error && data && data.total > 0 && (
+        <div className="d-flex justify-content-center align-items-center gap-3 mt-4">
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm"
+            disabled={page <= 1}
+            onClick={() => changePage(Math.min(page - 1, totalPages))}
+          >
+            이전
+          </button>
+          <span>
+            {page} / {totalPages}
+          </span>
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm"
+            disabled={page >= totalPages}
+            onClick={() => changePage(page + 1)}
+          >
+            다음
+          </button>
+        </div>
       )}
     </div>
   )

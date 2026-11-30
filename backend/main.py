@@ -20,10 +20,13 @@ app.include_router(places.router)
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request: Request, exc: RequestValidationError):
     # 기본 422의 detail은 영어 배열이라 api()가 읽을 수 없다. 한국어 문자열 + 400으로 바꾼다.
-    if any("contenttypeid" in err["loc"] for err in exc.errors()):
+    # places 전용 메시지는 /api/places에서만 쓴다. 다른 기능의 오류에는 일반 메시지.
+    if not request.url.path.startswith("/api/places"):
+        detail = "요청 값이 올바르지 않습니다."
+    elif any("contenttypeid" in err["loc"] for err in exc.errors()):
         detail = "지원하지 않는 장소 유형입니다."
     else:
-        detail = "page는 1 이상, size는 1~50이어야 합니다."
+        detail = "page는 1~1000000, size는 1~50이어야 합니다."
     return JSONResponse(status_code=400, content={"detail": detail})
 
 

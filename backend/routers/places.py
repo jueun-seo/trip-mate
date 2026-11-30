@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api/places")
 @router.get("", response_model=PlaceListResponse)
 def list_places(
     contenttypeid: Literal["12", "14", "15", "25", "28", "32", "38", "39"] | None = None,
-    page: int = Query(1, ge=1),
+    page: int = Query(1, ge=1, le=1_000_000),
     size: int = Query(20, ge=1, le=50),
     db: Session = Depends(get_db),
 ):

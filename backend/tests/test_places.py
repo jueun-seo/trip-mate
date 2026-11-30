@@ -91,8 +91,36 @@ def test_범위를_넘은_page는_200과_빈_목록():
 
 @pytest.mark.parametrize('params', [
     {'page': '0'}, {'size': '0'}, {'size': '51'}, {'page': 'abc'},
+    {'page': '1000001'}, {'page': '99999999999999999999'},
 ])
 def test_잘못된_page_size는_400과_한국어_detail(params):
     res = client.get(URL, params=params)
     assert res.status_code == 400
-    assert res.json()['detail'] == 'page는 1 이상, size는 1~50이어야 합니다.'
+    assert res.json()['detail'] == 'page는 1~1000000, size는 1~50이어야 합니다.'
+
+
+def test_page_상한은_통과한다():
+    res = client.get(URL, params={'page': 1_000_000})
+    assert res.status_code == 200
+    assert res.json()['items'] == []
+
+
+def test_places가_아닌_경로의_검증_오류는_places_메시지를_쓰지_않는다():
+    # 검증 오류를 내는 임시 경로를 붙여 핸들러가 경로를 가려내는지 본다
+    from fastapi import APIRouter
+
+    router = APIRouter()
+
+    @router.get('/api/_tmp_validation')
+    def tmp(n: int):
+        return {'n': n}
+
+    app.include_router(router)
+    try:
+        res = client.get('/api/_tmp_validation', params={'n': 'abc'})
+    finally:
+        app.router.routes[:] = [
+            r for r in app.router.routes if getattr(r, 'path', '') != '/api/_tmp_validation'
+        ]
+    assert res.status_code == 400
+    assert res.json()['detail'] == '요청 값이 올바르지 않습니다.'
