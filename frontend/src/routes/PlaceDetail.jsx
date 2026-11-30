@@ -69,7 +69,7 @@ export default function PlaceDetail() {
   return (
     <div className="container py-4">
       <button type="button" className="btn btn-outline-secondary btn-sm mb-3" onClick={goBack}>
-        <i className="bi bi-arrow-left me-1"></i>목록으로
+        <i className="bi bi-arrow-left me-1"></i>뒤로
       </button>
 
       {loading && <p className="text-muted">불러오는 중...</p>}

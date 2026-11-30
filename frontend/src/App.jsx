@@ -1,14 +1,21 @@
-import { Route, Routes } from 'react-router'
-import Home from './routes/Home.jsx'
+import { Navigate, Route, Routes } from 'react-router'
+import NavBar from './routes/NavBar.jsx'
 import PlaceDetail from './routes/PlaceDetail.jsx'
 import PlaceList from './routes/PlaceList.jsx'
+import TripDetail from './routes/TripDetail.jsx'
+import TripList from './routes/TripList.jsx'
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/places" element={<PlaceList />} />
-      <Route path="/places/:contentid" element={<PlaceDetail />} />
-    </Routes>
+    <>
+      <NavBar />
+      <Routes>
+        <Route path="/" element={<Navigate to="/places" replace />} />
+        <Route path="/places" element={<PlaceList />} />
+        <Route path="/places/:contentid" element={<PlaceDetail />} />
+        <Route path="/trips" element={<TripList />} />
+        <Route path="/trips/:id" element={<TripDetail />} />
+      </Routes>
+    </>
   )
 }
