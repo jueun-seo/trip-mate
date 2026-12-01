@@ -69,3 +69,10 @@ class FavoriteState(BaseModel):
 
     contentid: str
     favorited: bool
+
+class AskIn(BaseModel):
+    contentid: str
+    question: str
+
+class AskOut(BaseModel):
+    answer: str
