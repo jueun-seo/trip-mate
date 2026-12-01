@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router'
-import NavBar from './routes/NavBar.jsx'
+import NavBar from './components/NavBar.jsx'
 import PlaceDetail from './routes/PlaceDetail.jsx'
 import PlaceList from './routes/PlaceList.jsx'
 import TripDetail from './routes/TripDetail.jsx'

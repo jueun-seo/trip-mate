@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api.js'
-import { dateOfDay, dayCount } from './tripDates.js'
+import { dateOfDay, dayCount } from '../routes/tripDates.js'
 
 // 브라우저의 오늘 날짜를 "2026-12-01" 모양으로
 function todayString() {

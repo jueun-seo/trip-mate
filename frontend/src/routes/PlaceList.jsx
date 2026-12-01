@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { api } from '../api.js'
-import PlacePhoto from './PlacePhoto.jsx'
+import PlacePhoto from '../components/PlacePhoto.jsx'
 import { TYPE_NAMES } from './placeTypes.js'
 
 const SIZE = 20

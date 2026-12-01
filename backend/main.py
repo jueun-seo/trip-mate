@@ -17,6 +17,7 @@ app.add_middleware(
 app.include_router(places.router)
 app.include_router(trips.router)
 app.include_router(favorites.router)
+app.include_router(ask.router)
 
 
 @app.exception_handler(RequestValidationError)

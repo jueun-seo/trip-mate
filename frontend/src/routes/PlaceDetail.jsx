@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { api } from '../api.js'
-import AddToTrip from './AddToTrip.jsx'
-import FavoriteButton from './FavoriteButton.jsx'
-import PlacePhoto from './PlacePhoto.jsx'
+import AddToTrip from '../components/AddToTrip.jsx'
+import FavoriteButton from '../components/FavoriteButton.jsx'
+import PlacePhoto from '../components/PlacePhoto.jsx'
 import { TYPE_NAMES } from './placeTypes.js'
+import AskPlace from '../components/AskPlace.jsx'
 
 const OVERVIEW_LIMIT = 500
 
@@ -116,6 +117,9 @@ export default function PlaceDetail() {
 
           {/* 다른 장소로 넘어가면 "더 보기" 상태가 접힌 채로 돌아가도록 key를 준다 */}
           <Overview key={place.contentid} text={place.overview} />
+
+          {/* 다른 장소로 넘어가면 이전 질문 · 답이 남지 않도록 key를 준다 */}
+          <AskPlace key={`ask-${place.contentid}`} contentid={place.contentid} />
         </>
       )}
     </div>
