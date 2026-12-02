@@ -12,24 +12,30 @@ export async function api(path, options = {}) {
   return res.status === 204 ? null : res.json()
 }
 
-export async function chatStream(messages) {
+export async function chatStream(messages, onText) {
   const res = await fetch(BASE_URL + '/api/chat', {
     method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({messages: messages})
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: messages }),
   })
-  const text = res.text()
-  return text
-}
 
-const parts= ArrayBuffer.split('\n\n')
-buffer = parts.pop()
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
 
-for (const part of parts) {
-  if (part.startsWith("data: ")) {
-    const data = JSON.parse(part.slice(6))
-    if (data.text) {
-      console.log(data.text)
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    buffer += decoder.decode(value, { stream: true })
+    const parts = buffer.split('\n\n')
+    buffer = parts.pop()
+
+    for (const part of parts) {
+      if (part.startsWith('data: ')) {
+        const data = JSON.parse(part.slice(6))
+        if (data.text) onText(data.text)
+      }
     }
   }
 }

@@ -18,6 +18,9 @@ export default function NavBar() {
           <NavLink to="/chat" className="nav-link">
             채팅
           </NavLink>          
+          <NavLink to="/plan" className="nav-link">
+            AI플랜
+          </NavLink>            
         </div>
       </div>
     </nav>
