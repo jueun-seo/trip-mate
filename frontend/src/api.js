@@ -11,3 +11,25 @@ export async function api(path, options = {}) {
   }
   return res.status === 204 ? null : res.json()
 }
+
+export async function chatStream(messages) {
+  const res = await fetch(BASE_URL + '/api/chat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({messages: messages})
+  })
+  const text = res.text()
+  return text
+}
+
+const parts= ArrayBuffer.split('\n\n')
+buffer = parts.pop()
+
+for (const part of parts) {
+  if (part.startsWith("data: ")) {
+    const data = JSON.parse(part.slice(6))
+    if (data.text) {
+      console.log(data.text)
+    }
+  }
+}

@@ -29,12 +29,8 @@ def chat(body:ChatIn, client: ClientDep):
             system=system,
             messages=messages
         ) as stream:
-            for text in stream.text-stream:
+            for text in stream.text_stream:
                 yield sse({'text':text})
-            yield ({}, event='done')
-
-        for piece in pieces:
-            yield sse({'text': piece})
-        yield sse({}, event='done')
+            yield sse({}, event='done')
 
     return StreamingResponse(events(), media_type='text/event-stream')

@@ -15,6 +15,9 @@ export default function NavBar() {
           <NavLink to="/trips" className="nav-link">
             일정
           </NavLink>
+          <NavLink to="/chat" className="nav-link">
+            채팅
+          </NavLink>          
         </div>
       </div>
     </nav>
